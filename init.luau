@@ -31,12 +31,14 @@ function SFX.Play(soundId: string, args: ARGS)
 	sound.PlaybackSpeed = playbackSpeed
 	sound.SoundGroup = soundGroup
 
+	local attachment = nil
+
 	if position then
 		sound.RollOffMaxDistance = rollOffMaxDistance
 		sound.RollOffMinDistance = rollOffMinDistance
 		sound.RollOffMode = rollOffMode
 
-		local attachment = Instance.new("Attachment")
+		attachment = Instance.new("Attachment")
 		attachment.Position = position
 		attachment.Parent = workspace
 
@@ -48,6 +50,10 @@ function SFX.Play(soundId: string, args: ARGS)
 	if not looped then
 		sound.Ended:Once(function()
 			sound:Destroy()
+
+			if attachment then
+				attachment:Destroy()
+			end
 		end)
 	end
 
