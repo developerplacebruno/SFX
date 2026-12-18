@@ -49,10 +49,10 @@ function SFX.Play(soundId: string, args: ARGS)
 
 	if not looped then
 		sound.Ended:Once(function()
-			sound:Destroy()
-
 			if attachment then
 				attachment:Destroy()
+			else
+				sound:Destroy()
 			end
 		end)
 	end
